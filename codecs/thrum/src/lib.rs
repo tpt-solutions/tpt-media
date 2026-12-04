@@ -567,12 +567,12 @@ fn picture_from_frame(f: &VideoFrame) -> CodecResult<Picture> {
         pic.luma.data[dst..dst + w].copy_from_slice(&f.pixels[src..src + w]);
     }
     if f.format == PixelFormat::Yuv420 {
-        for c in 0..2 {
+        for (c, plane) in pic.chroma.iter_mut().enumerate() {
             let base = luma_len + c * chroma_stride * ch;
             for y in 0..ch {
                 let src = base + y * chroma_stride;
                 let dst = y * cw;
-                pic.chroma[c].data[dst..dst + cw].copy_from_slice(&f.pixels[src..src + cw]);
+                plane.data[dst..dst + cw].copy_from_slice(&f.pixels[src..src + cw]);
             }
         }
     }
@@ -2301,8 +2301,7 @@ fn decode_macroblock(
                 x0: mx / 2,
                 y0: my / 2,
             };
-            for c in 0..2 {
-                let plane = &mut recon.chroma[c];
+            for plane in &mut recon.chroma {
                 decode_intra_block(scratch, r, plane, pos, IntraMode::Dc)?;
             }
         }
