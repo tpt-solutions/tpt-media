@@ -6,7 +6,6 @@ rust-version.workspace = true
 license.workspace = true
 authors.workspace = true
 repository.workspace = true
-homepage.workspace = true
 keywords = ["transform-coding", "rate-distortion", "quantization", "sparsity", "research"]
 categories = ["science", "mathematics", "encoding", "algorithms"]
 readme = "README.md"

@@ -6,7 +6,6 @@ rust-version.workspace = true
 license.workspace = true
 authors.workspace = true
 repository.workspace = true
-homepage.workspace = true
 keywords = ["media-pipeline", "streaming", "backpressure", "scheduling", "no-std"]
 categories = ["multimedia", "encoding", "no-std", "algorithms"]
 readme = "README.md"

@@ -6,7 +6,6 @@ rust-version.workspace = true
 license.workspace = true
 authors.workspace = true
 repository.workspace = true
-homepage.workspace = true
 keywords = ["video-codec", "low-latency", "intra-prediction", "motion-estimation", "real-time"]
 categories = ["multimedia::video", "encoding", "compression", "no-std"]
 readme = "README.md"

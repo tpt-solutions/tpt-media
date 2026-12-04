@@ -6,7 +6,6 @@ rust-version.workspace = true
 license.workspace = true
 authors.workspace = true
 repository.workspace = true
-homepage.workspace = true
 keywords = ["bitstream", "entropy-coding", "huffman", "rice-coding", "range-coder"]
 categories = ["encoding", "algorithms", "no-std"]
 readme = "README.md"
