@@ -14,20 +14,20 @@ Last updated: 2026-11-05
 | 1 | `tpt-media-core` | `crates/tpt-media-core` | bitstream | Pass | Yes |
 | 2 | `tpt-media-codec` | `crates/tpt-media-codec` | bitstream, core | Pass | Yes |
 | 2 | `tpt-media-container` | `crates/tpt-media-container` | bitstream, core | Pass | Yes |
-| 2 | `tpt-media-io` | `crates/tpt-media-io` | core | Pass | No (rate-limited, retry) |
-| 2 | `tpt-media-research` | `crates/tpt-media-research` | representation | Pending | No |
-| 3 | `tpt-media-cinder` | `codecs/cinder` | bitstream, codec, core | Pending | No |
-| 3 | `tpt-media-aura` | `codecs/aura` | bitstream, codec, core | Pending | No |
-| 3 | `tpt-media-reed` | `codecs/reed` | bitstream, codec, core | Pending | No |
-| 3 | `tpt-media-thrum` | `codecs/thrum` | bitstream, codec, core | Pending | No |
-| 3 | `tpt-media-vault` | `codecs/vault` | bitstream, codec, core | Pending | No |
-| 3 | `tpt-media-mote` | `codecs/mote` | bitstream, codec, core | Pending | No |
-| 3 | `tpt-media-format` | `containers/tpt-container` | bitstream, codec, container, core | Pending | No |
-| 4 | `tpt-media-pipeline` | `crates/tpt-media-pipeline` | codec, container, core | Pending | No |
-| 4 | `tpt-media-probe` | `crates/tpt-media-probe` | codec, container, core, format | Pending | No |
-| 4 | `tpt-media-sys` | `ffi/tpt-media-sys` | aura, cinder, codec, core, reed | Pending | No |
+| 2 | `tpt-media-io` | `crates/tpt-media-io` | core | Pass | Yes |
+| 2 | `tpt-media-research` | `crates/tpt-media-research` | representation | Pass | Yes |
+| 3 | `tpt-media-cinder` | `codecs/cinder` | bitstream, codec, core | Pass | Yes |
+| 3 | `tpt-media-aura` | `codecs/aura` | bitstream, codec, core | Pass | Yes |
+| 3 | `tpt-media-reed` | `codecs/reed` | bitstream, codec, core | Blocked (needs tpt-dsp-core release) | No |
+| 3 | `tpt-media-thrum` | `codecs/thrum` | bitstream, codec, core | Pass | Yes |
+| 3 | `tpt-media-vault` | `codecs/vault` | bitstream, codec, core | Pass | Yes |
+| 3 | `tpt-media-mote` | `codecs/mote` | bitstream, codec, core | Pass | Yes |
+| 3 | `tpt-media-format` | `containers/tpt-container` | bitstream, codec, container, core | Pass | Yes |
+| 4 | `tpt-media-pipeline` | `crates/tpt-media-pipeline` | codec, container, core | Pass | Yes |
+| 4 | `tpt-media-probe` | `crates/tpt-media-probe` | codec, container, core, format | Pass | Yes |
+| 4 | `tpt-media-sys` | `ffi/tpt-media-sys` | aura, cinder, codec, core, reed | Blocked (needs reed) | No |
 | 4 | `tpt-media-web` | `apps/tpt-web` | — | Not publishing | No |
-| 5 | `tpt-media-cli` | `apps/tpt-cli` | aura, cinder, codec, container, core, format, io, mote, probe, reed, thrum, vault | Pending | No |
+| 5 | `tpt-media-cli` | `apps/tpt-cli` | aura, cinder, codec, container, core, format, io, mote, probe, reed, thrum, vault | Blocked (needs reed) | No |
 
 External dependencies already on crates.io: `tpt-dsp-core`, `tpt-dsp-io`.
 
@@ -60,4 +60,9 @@ retry the same crate.
 - 2026-11-05: Added the six codec crates (`codecs/`) at Tier 3; they were missing from the first version.
 - 2026-11-05: Published `tpt-media-bitstream`, `tpt-media-representation`, `tpt-media-core`, `tpt-media-codec`, `tpt-media-container`.
 - 2026-11-05: `tpt-media-io` dry run passed, publish hit the crates.io new-crate rate limit (429). Retry after 10:11:17 UTC.
+- 2026-11-05: Published `tpt-media-io` and `tpt-media-research`. Retried after the 429 window cleared.
 - 2026-11-05: `tpt-media-web` set to not publishing, per the recommendation.
+- 2026-11-05: Published `tpt-media-cinder` and `tpt-media-aura`. `tpt-media-cinder` keyword `packet-loss-concealment` was over 20 characters and is now `packet-loss`.
+- 2026-11-05: `tpt-media-reed` is blocked. Its packaging check fails: it calls `tpt_dsp_core::lsp_to_lpc_with_scratch`, which exists in the local `tpt-dsp` checkout but not in the published `tpt-dsp-core` 0.2.0. A `tpt-dsp-core` release containing it is needed first. `tpt-media-sys` and `tpt-media-cli` depend on reed, so they are blocked too.
+- 2026-11-05: Published `tpt-media-thrum`, `tpt-media-vault`, `tpt-media-mote`, `tpt-media-format`, `tpt-media-pipeline`, `tpt-media-probe`.
+- 2026-11-05: `tpt-media-sys` and `tpt-media-cli` are blocked because they depend on `tpt-media-reed`.
